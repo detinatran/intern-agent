@@ -178,3 +178,5 @@ Remove all images.
 Remove all volumes (caution: this action deletes data).
 Prune all unused Docker objects, including containers, images, volumes, and networks.
 These steps typically resolve common issues by providing a clean and refreshed Docker environment.
+#   i n t e r n - a g e n t  
+ 
