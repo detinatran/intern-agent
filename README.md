@@ -1,21 +1,44 @@
-# 🐍 GenAI Agents Infrastructure
+# 🐍 GenAI Agents Infrastructure (Intern Agent)
 
-This repository provides the complete infrastructure for running GenAI agents, including:
+This repository provides a complete, containerized infrastructure for building, running, and managing **GenAI agents**. It is designed for local development and experimentation, with support for multiple agent protocols and extensible components.
 
-* Backend
-* Router
-* Master Agents
-* PostgreSQL Database
-* Frontend
-* CLI
-* Redis
-* Celery
+---
 
-## 📎 Repository Link
+## ✨ Features
 
-👉 [GitHub Repository](https://github.com/genai-works-org/genai-agentos)
+* Modular, Docker-based architecture
+* Web-based UI for managing agents
+* CLI for user and agent management
+* Support for multiple agent protocols (GenAI, MCP, A2A)
+* Built-in PostgreSQL, Redis, and Celery
+* Extensible backend and router services
 
-## 🛠️ Readme Files
+---
+
+## 🧩 Architecture Overview
+
+The system includes the following components:
+
+* **Frontend** – Web UI for users and agent management
+* **Backend** – Core API and orchestration logic
+* **Router** – WebSocket-based message routing
+* **Master Agents** – Coordination and control agents
+* **PostgreSQL** – Persistent data storage
+* **Redis** – Caching and message brokering
+* **Celery** – Background task processing
+* **CLI** – Command-line interface for automation and management
+
+---
+
+## 📎 Repository
+
+👉 [https://github.com/genai-works-org/genai-agentos](https://github.com/genai-works-org/genai-agentos)
+
+---
+
+## 📚 Documentation
+
+Each major component has its own README:
 
 * [CLI](cli/README.md)
 * [Backend](backend/README.md)
@@ -23,160 +46,199 @@ This repository provides the complete infrastructure for running GenAI agents, i
 * [Router](router/README.md)
 * [Frontend](frontend/README.md)
 
-## 📄️ License
-* [MIT](LICENSE)
-
+---
 
 ## 🧠 Supported Agent Types
 
-The system supports multiple kinds of Agents:
-
-| Agent Type       | Description                                                                                   |
-|------------------|-----------------------------------------------------------------------------------------------|
-| **GenAI Agents** | Connected via [`genai-protocol`](https://pypi.org/project/genai-protocol/) library interface. |
-| **MCP Servers**  | MCP (Model Context Protocol) servers can be added by pasting their URL in the UI.             |
-| **A2A Servers**  | A2A (Agent to Agent Protocol) servers can be added by pasting their URL in the UI.            |
+| Agent Type       | Description                                        |
+| ---------------- | -------------------------------------------------- |
+| **GenAI Agents** | Integrated via the `genai-protocol` Python library |
+| **MCP Servers**  | Model Context Protocol servers added via URL       |
+| **A2A Servers**  | Agent-to-Agent protocol servers added via URL      |
 
 ---
 
 ## 📦 Prerequisites
 
-Make sure you have the following installed:
+Ensure the following tools are installed:
 
-* [Docker](https://www.docker.com/)
-* [Docker Compose](https://docs.docker.com/compose/)
-* [`make`](https://www.gnu.org/software/make/) (optional)
+* Docker
+* Docker Compose
+* `make` (optional)
 
-  * macOS: `brew install make`
-  * Linux: `sudo apt-get install make`
+### Installing `make`
 
-## 🚀 Local Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/genai-works-org/genai-agentos.git
-   cd genai-agentos/
-   ```
-
-2. Create a `.env` file by copying the example (can be empty and customized later):
-
-   ```bash
-   cp .env-example .env
-   ```
-
-   * A `.env` file **should be present** for configuration.
-   * All variables in `.env-example` are commented. 
-     Platform starts with an empty `.env` file.
-     You can customize any environment setting by **uncommenting** the relevant line and providing a new value.
-
-3. Start Docker desktop and ensure it is running.
-
-4. Start the infrastructure:
-
-   ```bash
-   make up
-   # or alternatively
-   docker compose up
-   ```
-
-5. After startup:
-
-   * Frontend UI: [http://localhost:3000/](http://localhost:3000/)
-   * Swagger API Docs: [http://localhost:8000/docs#/](http://localhost:8000/docs#/)
-
-## 👾 Supported Providers and Models
-* OpenAI: gpt-4o
-
-## 🌐 Ngrok Setup (Optional)
-
-Ngrok can be used to expose the local WebSocket endpoint.
-
-1. Install Ngrok:
-
-   * macOS (Homebrew): `brew install ngrok/ngrok/ngrok`
-   * Linux: `sudo snap install ngrok`
-
-2. Authenticate Ngrok:
-
-   * Sign up or log in at [ngrok dashboard](https://dashboard.ngrok.com).
-   * Go to the **"Your Authtoken"** section and copy the token.
-   * Run the command:
-
-     ```bash
-     ngrok config add-authtoken <YOUR_AUTH_TOKEN>
-     ```
-
-3. Start a tunnel to local port 8080:
-
-   ```bash
-   ngrok http 8080
-   ```
-
-4. Copy the generated WebSocket URL and update the `ws_url` field in:
-
-   ```
-   genai_session.session.GenAISession
-   ```
+* **macOS**: `brew install make`
+* **Linux**: `sudo apt-get install make`
 
 ---
 
-## 🤖GenAI Agent registration quick start (For more data check [CLI](cli/README.md))
+## 🚀 Local Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/genai-works-org/genai-agentos.git
+cd genai-agentos
+```
+
+### 2. Create environment configuration
+
+```bash
+cp .env-example .env
+```
+
+* A `.env` file **must exist** for the platform to start.
+* All variables in `.env-example` are commented out.
+* Uncomment and customize variables as needed.
+
+### 3. Start Docker
+
+Make sure Docker Desktop (or Docker daemon) is running.
+
+### 4. Start the infrastructure
+
+```bash
+make up
+# or
+docker compose up
+```
+
+### 5. Access services
+
+* **Frontend UI**: [http://localhost:3000/](http://localhost:3000/)
+* **Swagger API Docs**: [http://localhost:8000/docs#/](http://localhost:8000/docs#/)
+
+---
+
+## 👾 Supported Providers and Models
+
+* **OpenAI**: `gpt-4o`
+
+---
+
+## 🌐 Ngrok Setup (Optional)
+
+Use Ngrok to expose local WebSocket endpoints.
+
+### Install Ngrok
+
+* **macOS**: `brew install ngrok/ngrok/ngrok`
+* **Linux**: `sudo snap install ngrok`
+
+### Authenticate
+
+```bash
+ngrok config add-authtoken <YOUR_AUTH_TOKEN>
+```
+
+### Start tunnel
+
+```bash
+ngrok http 8080
+```
+
+Update the generated WebSocket URL in:
+
+```
+genai_session.session.GenAISession
+```
+
+---
+
+## 🤖 Agent Registration (Quick Start)
+
+> For full details, see [CLI README](cli/README.md)
+
 ```bash
 cd cli/
 
-python cli.py signup -u <username> # Register a new user, also available in [UI](http://localhost:3000/)
+# Register a new user
+python cli.py signup -u <username>
 
-python cli.py login -u <username> -p <password> # Login to the system, get JWT user token
+# Login and obtain JWT token
+python cli.py login -u <username> -p <password>
 
-python cli.py register_agent --name <agent_name> --description <agent_description>
+# Register an agent
+python cli.py register_agent \
+  --name <agent_name> \
+  --description <agent_description>
 
 cd agents/
 
 # Run the agent
-uv run python <agent_name>.py # or alternatively 
-python <agent_name>.py 
+uv run python <agent_name>.py
+# or
+python <agent_name>.py
 ```
+
+---
 
 ## 💎 Environment Variables
 
-| Variable                    | Description                                                          | Example / Default                                                                       |
-|-----------------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| `FRONTEND_PORT`             | Port to start a frontend                                             | `3000` - default. Can be changed by run in terminal ` source FRONTEND_PORT=<your_port>` |
-| `ROUTER_WS_URL`             | WebSocket URL for the `router` container                             | `ws://genai-router:8080/ws` - host is either `localhost` or `router` container name     |
-| `SECRET_KEY`                | Secret key for cryptographic operations - JWT/ LLM config encryption | `$(openssl rand -hex 32)`                                                               |
-| `POSTGRES_HOST`             | PostgreSQL Host                                                      | `genai-postgres`                                                                        |
-| `POSTGRES_USER`             | PostgreSQL Username                                                  | `postgres`                                                                              |
-| `POSTGRES_PASSWORD`         | PostgreSQL Password                                                  | `postgres`                                                                              |
-| `POSTGRES_DB`               | PostgreSQL Database Name                                             | `postgres`                                                                              |
-| `POSTGRES_PORT`             | PostgreSQL Port                                                      | `5432`                                                                                  |
-| `DEBUG`                     | Enable/disable debug mode - Server/ ORM logging                      | `True` / `False`                                                                        |
-| `MASTER_AGENT_API_KEY`      | API key for the Master Agent - internal identifier                   | `e1adc3d8-fca1-40b2-b90a-7b48290f2d6a::master_server_ml`                                |
-| `MASTER_BE_API_KEY`         | API key for the Master Backend - internal identifier                 | `7a3fd399-3e48-46a0-ab7c-0eaf38020283::master_server_be`                                |
-| `BACKEND_CORS_ORIGINS`      | Allowed CORS origins for the `backend`                               | `["*"]`, `["http://localhost"]`                                                         |
-| `DEFAULT_FILES_FOLDER_NAME` | Default folder for file storage - Docker file volume path            | `/files`                                                                                |
-| `CLI_BACKEND_ORIGIN_URL`    | `backend` URL for CLI access                                         | `http://localhost:8000`                                                                 |
+| Variable                    | Description             | Default / Example           |
+| --------------------------- | ----------------------- | --------------------------- |
+| `FRONTEND_PORT`             | Frontend port           | `3000`                      |
+| `ROUTER_WS_URL`             | Router WebSocket URL    | `ws://genai-router:8080/ws` |
+| `SECRET_KEY`                | JWT & encryption secret | `openssl rand -hex 32`      |
+| `POSTGRES_HOST`             | PostgreSQL host         | `genai-postgres`            |
+| `POSTGRES_USER`             | PostgreSQL user         | `postgres`                  |
+| `POSTGRES_PASSWORD`         | PostgreSQL password     | `postgres`                  |
+| `POSTGRES_DB`               | PostgreSQL DB name      | `postgres`                  |
+| `POSTGRES_PORT`             | PostgreSQL port         | `5432`                      |
+| `DEBUG`                     | Enable debug logging    | `True / False`              |
+| `MASTER_AGENT_API_KEY`      | Master Agent API key    | internal                    |
+| `MASTER_BE_API_KEY`         | Master Backend API key  | internal                    |
+| `BACKEND_CORS_ORIGINS`      | Allowed CORS origins    | `["*"]`                     |
+| `DEFAULT_FILES_FOLDER_NAME` | File storage path       | `/files`                    |
+| `CLI_BACKEND_ORIGIN_URL`    | Backend URL for CLI     | `http://localhost:8000`     |
+
+---
 
 ## 🛠️ Troubleshooting
 
-### ❓ MCP server or A2A card URL could not be accessed by the genai-backend
-✅ If your MCP server or A2A card is hosted on your local machine, make sure to change the host name from `http://localhost:<your_port>` to `http://host.docker.internal:<your_port>` and try again.
+### MCP or A2A server not reachable
 
-🔎 **Also make sure to pass the full url of your MCP server or A2A card, such as - `http://host.docker.internal:8000/mcp` for MCP or `http://host.docker.internal:10002` for A2A**
+If your server runs locally, replace `localhost` with:
 
-⚠️ No need to specify `/.well-known/agent.json` for your A2A card as `genai-backend` will do it for you!
+```
+http://host.docker.internal:<port>
+```
 
-### ❓ My MCP server with valid host cannot be accessed by the genai-backend 
-✅ Make sure your MCP server supports `streamable-http` protocol and is remotely accessible.Also make sure that you're specifiying full URL of your server, like - `http://host.docker.internal:8000/mcp`
+Examples:
 
-⚠️ Side note: `sse` protocol is officially deprecated by MCP protocol devs, `stdio` protocol is not supported yet, but stay tuned for future announcements!
+* MCP: `http://host.docker.internal:8000/mcp`
+* A2A: `http://host.docker.internal:10002`
 
-⚠️ If you encounter Docker issues, follow these steps:
-Clean Up Docker Assets:
-Stop and remove all containers.
-Remove all images.
-Remove all volumes (caution: this action deletes data).
-Prune all unused Docker objects, including containers, images, volumes, and networks.
-These steps typically resolve common issues by providing a clean and refreshed Docker environment.
-#   i n t e r n - a g e n t  
- 
+> Do **not** append `/.well-known/agent.json` for A2A servers.
+
+---
+
+### MCP server still inaccessible
+
+* Ensure `streamable-http` protocol support
+* Confirm the server is remotely accessible
+
+⚠️ Notes:
+
+* `sse` protocol is deprecated
+* `stdio` is not yet supported
+
+---
+
+### Docker issues
+
+If you encounter persistent Docker errors:
+
+1. Stop and remove all containers
+2. Remove images
+3. Remove volumes (**data will be deleted**)
+4. Prune unused Docker objects
+
+This typically resolves environment-related issues.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
